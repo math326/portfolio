@@ -1,0 +1,1141 @@
+/* ===========================================================
+   PORTFÓLIO - MATHEUS BERGAMINI MARTINS
+   Arquivo: style.css
+   =========================================================== */
+
+/* ===========================================================
+   RESET
+   =========================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#0d1117;
+    color:#f0f6fc;
+
+    line-height:1.7;
+
+    overflow-x:hidden;
+
+}
+
+/* ===========================================================
+   VARIÁVEIS
+   =========================================================== */
+
+:root{
+
+    --background:#0d1117;
+
+    --surface:#161b22;
+
+    --surface-hover:#1f2630;
+
+    --primary:#00d084;
+
+    --secondary:#58a6ff;
+
+    --text:#f0f6fc;
+
+    --text-secondary:#9ca3af;
+
+    --border:#30363d;
+
+    --shadow:rgba(0,0,0,.35);
+
+}
+
+/* ===========================================================
+   TEMA CLARO
+   =========================================================== */
+
+body.light-theme{
+
+    --background:#f7f7f7;
+
+    --surface:#ffffff;
+
+    --surface-hover:#ececec;
+
+    --text:#222;
+
+    --text-secondary:#555;
+
+    --border:#d4d4d4;
+
+}
+
+/* ===========================================================
+   BODY
+   =========================================================== */
+
+body{
+
+    background:linear-gradient(
+        180deg,
+        var(--background),
+        #10151d,
+        var(--background)
+    );
+
+    color:var(--text);
+
+    transition:.35s;
+
+}
+
+/* ===========================================================
+   SCROLLBAR
+   =========================================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:var(--background);
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:20px;
+
+}
+
+/* ===========================================================
+   NAVBAR
+   =========================================================== */
+
+header{
+
+    position:fixed;
+
+    width:100%;
+
+    top:0;
+
+    left:0;
+
+    z-index:1000;
+
+}
+
+.navbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 8%;
+
+    backdrop-filter:blur(15px);
+
+    background:rgba(13,17,23,.80);
+
+    border-bottom:1px solid var(--border);
+
+}
+
+.logo{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:var(--primary);
+
+    letter-spacing:2px;
+
+}
+
+.nav-links{
+
+    list-style:none;
+
+    display:flex;
+
+    gap:35px;
+
+}
+
+.nav-links a{
+
+    text-decoration:none;
+
+    color:var(--text);
+
+    font-weight:500;
+
+    transition:.3s;
+
+    position:relative;
+
+}
+
+.nav-links a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-5px;
+
+    width:0;
+
+    height:2px;
+
+    background:var(--primary);
+
+    transition:.3s;
+
+}
+
+.nav-links a:hover{
+
+    color:var(--primary);
+
+}
+
+.nav-links a:hover::after{
+
+    width:100%;
+
+}
+
+/* ===========================================================
+   BOTÃO TEMA
+   =========================================================== */
+
+#themeButton{
+
+    background:transparent;
+
+    color:var(--primary);
+
+    border:2px solid var(--primary);
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-size:18px;
+
+}
+
+#themeButton:hover{
+
+    background:var(--primary);
+
+    color:#111;
+
+    transform:rotate(180deg);
+
+}
+
+/* ===========================================================
+   HERO
+   =========================================================== */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:140px 10% 80px;
+
+    text-align:center;
+
+}
+
+.hero-content{
+
+    max-width:850px;
+
+}
+
+.hero h1{
+
+    font-size:58px;
+
+    margin-top:30px;
+
+    margin-bottom:10px;
+
+}
+
+.hero h2{
+
+    color:var(--secondary);
+
+    font-weight:500;
+
+    margin-bottom:20px;
+
+}
+
+.hero p{
+
+    color:var(--text-secondary);
+
+    font-size:20px;
+
+    margin-bottom:20px;
+
+}
+
+.hero blockquote{
+
+    color:var(--primary);
+
+    font-style:italic;
+
+    margin-bottom:35px;
+
+}
+
+/* ===========================================================
+   FOTO DE PERFIL
+   =========================================================== */
+
+.profile-photo{
+
+    width:220px;
+
+    height:220px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:5px solid var(--primary);
+
+    box-shadow:
+        0 0 20px rgba(0,208,132,.30),
+        0 0 60px rgba(0,208,132,.15);
+
+    transition:.4s;
+
+}
+
+.profile-photo:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* ===========================================================
+   BOTÕES
+   =========================================================== */
+
+.hero-buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.btn{
+
+    display:inline-block;
+
+    padding:14px 28px;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    background:var(--primary);
+
+    color:#111;
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 0 25px rgba(0,208,132,.35);
+
+}
+
+/* ===========================================================
+   TÍTULOS
+   =========================================================== */
+
+section{
+
+    padding:110px 10%;
+
+}
+
+section h2{
+
+    text-align:center;
+
+    font-size:42px;
+
+    margin-bottom:25px;
+
+    color:var(--primary);
+
+}
+
+.section-description{
+
+    max-width:850px;
+
+    margin:0 auto 50px;
+
+    text-align:center;
+
+    color:var(--text-secondary);
+
+    font-size:18px;
+
+}
+
+
+/* ===========================================================
+   CARDS
+   =========================================================== */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+    gap:30px;
+
+    margin-top:40px;
+
+}
+
+.card{
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    padding:30px;
+
+    transition:.35s;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    box-shadow:0 10px 30px var(--shadow);
+
+}
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+    background:var(--surface-hover);
+
+    border-color:var(--primary);
+
+    box-shadow:
+        0 15px 40px rgba(0,208,132,.20);
+
+}
+
+.card h3{
+
+    color:var(--secondary);
+
+    margin-bottom:18px;
+
+    font-size:24px;
+
+}
+
+.card p{
+
+    color:var(--text-secondary);
+
+    margin-bottom:18px;
+
+}
+
+.card ul{
+
+    margin-left:20px;
+
+}
+
+.card li{
+
+    margin-bottom:10px;
+
+    color:var(--text-secondary);
+
+}
+
+.card a{
+
+    margin-top:auto;
+
+    text-decoration:none;
+
+    color:var(--primary);
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.card a:hover{
+
+    letter-spacing:.5px;
+
+}
+
+/* ===========================================================
+   TECNOLOGIAS
+   =========================================================== */
+
+#tecnologias .card{
+
+    min-height:300px;
+
+}
+
+/* ===========================================================
+   CERTIFICAÇÕES
+   =========================================================== */
+
+#certificados .cards{
+
+    margin-bottom:50px;
+
+}
+
+#certificados .card{
+
+    text-align:center;
+
+}
+
+#certificados .card h3{
+
+    font-size:26px;
+
+}
+
+#certificados .card p{
+
+    flex-grow:1;
+
+}
+
+/* ===========================================================
+   PORTFÓLIO
+   =========================================================== */
+
+#portfolio .card{
+
+    min-height:260px;
+
+}
+
+#portfolio .card p{
+
+    flex-grow:1;
+
+}
+
+/* ===========================================================
+   FORMULÁRIO
+   =========================================================== */
+
+form{
+
+    max-width:800px;
+
+    margin:50px auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+input,
+textarea{
+
+    width:100%;
+
+    padding:18px;
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+    color:var(--text);
+
+    font-family:'Poppins',sans-serif;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+input:focus,
+textarea:focus{
+
+    outline:none;
+
+    border-color:var(--primary);
+
+    box-shadow:0 0 15px rgba(0,208,132,.20);
+
+}
+
+textarea{
+
+    resize:vertical;
+
+    min-height:180px;
+
+}
+
+button[type="submit"]{
+
+    background:var(--primary);
+
+    color:#111;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button[type="submit"]:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 0 25px rgba(0,208,132,.35);
+
+}
+
+/* ===========================================================
+   CONTATOS
+   =========================================================== */
+
+.contatos{
+
+    text-align:center;
+
+    margin-top:40px;
+
+}
+
+.contatos p{
+
+    margin:10px 0;
+
+    color:var(--text-secondary);
+
+}
+
+/* ===========================================================
+   FOOTER
+   =========================================================== */
+
+footer{
+
+    margin-top:60px;
+
+    padding:40px;
+
+    text-align:center;
+
+    border-top:1px solid var(--border);
+
+    color:var(--text-secondary);
+
+    background:rgba(0,0,0,.15);
+
+}
+
+/* ===========================================================
+   ANIMAÇÃO DAS SEÇÕES
+   =========================================================== */
+
+section{
+
+    opacity:0;
+
+    transform:translateY(50px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+
+}
+
+section.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+/* ===========================================================
+   PEQUENOS DETALHES
+   =========================================================== */
+
+::selection{
+
+    background:var(--primary);
+
+    color:#111;
+
+}
+
+a{
+
+    transition:.3s;
+
+}
+
+img{
+
+    user-select:none;
+
+}
+
+/* ===========================================================
+   FUNDO DECORATIVO DO HERO
+   =========================================================== */
+
+.hero{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:650px;
+    height:650px;
+
+    background:radial-gradient(
+        circle,
+        rgba(0,208,132,.18),
+        transparent 70%
+    );
+
+    top:-180px;
+    right:-180px;
+
+    z-index:-1;
+
+}
+
+.hero::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:450px;
+    height:450px;
+
+    background:radial-gradient(
+        circle,
+        rgba(88,166,255,.12),
+        transparent 70%
+    );
+
+    bottom:-150px;
+    left:-150px;
+
+    z-index:-1;
+
+}
+
+/* ===========================================================
+   TRANSIÇÕES GERAIS
+   =========================================================== */
+
+button,
+input,
+textarea,
+a,
+.card,
+.profile-photo{
+
+    transition:all .3s ease;
+
+}
+
+/* ===========================================================
+   MELHORIAS NOS BOTÕES
+   =========================================================== */
+
+.btn{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.btn::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-120%;
+
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.25),
+        transparent
+    );
+
+    transition:.6s;
+
+}
+
+.btn:hover::before{
+
+    left:120%;
+
+}
+
+/* ===========================================================
+   LINKS
+   =========================================================== */
+
+a{
+
+    color:inherit;
+
+}
+
+.card a{
+
+    color:var(--primary);
+
+}
+
+.card a:hover{
+
+    color:var(--secondary);
+
+}
+
+/* ===========================================================
+   IMAGENS
+   =========================================================== */
+
+img{
+
+    max-width:100%;
+
+    display:block;
+
+}
+
+/* ===========================================================
+   RESPONSIVIDADE
+   =========================================================== */
+
+@media (max-width:1100px){
+
+    .hero h1{
+
+        font-size:48px;
+
+    }
+
+    .hero h2{
+
+        font-size:24px;
+
+    }
+
+}
+
+@media (max-width:900px){
+
+    .navbar{
+
+        flex-direction:column;
+
+        gap:20px;
+
+        padding:20px;
+
+    }
+
+    .nav-links{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+        gap:20px;
+
+    }
+
+    .hero{
+
+        padding-top:180px;
+
+    }
+
+    .profile-photo{
+
+        width:180px;
+
+        height:180px;
+
+    }
+
+    .hero h1{
+
+        font-size:40px;
+
+    }
+
+    .hero p{
+
+        font-size:18px;
+
+    }
+
+    .hero-buttons{
+
+        flex-direction:column;
+
+        align-items:center;
+
+    }
+
+    .btn{
+
+        width:240px;
+
+        text-align:center;
+
+    }
+
+}
+
+@media (max-width:700px){
+
+    section{
+
+        padding:80px 8%;
+
+    }
+
+    section h2{
+
+        font-size:34px;
+
+    }
+
+    .cards{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media (max-width:500px){
+
+    .hero{
+
+        min-height:auto;
+
+        padding:170px 20px 80px;
+
+    }
+
+    .profile-photo{
+
+        width:150px;
+
+        height:150px;
+
+    }
+
+    .hero h1{
+
+        font-size:32px;
+
+        line-height:1.2;
+
+    }
+
+    .hero h2{
+
+        font-size:20px;
+
+    }
+
+    .hero p{
+
+        font-size:16px;
+
+    }
+
+    .navbar{
+
+        padding:15px;
+
+    }
+
+    .logo{
+
+        font-size:24px;
+
+    }
+
+    .nav-links{
+
+        gap:12px;
+
+        font-size:14px;
+
+    }
+
+    input,
+    textarea{
+
+        padding:15px;
+
+    }
+
+}
+
+/* ===========================================================
+   ANIMAÇÃO DA FOTO
+   =========================================================== */
+
+@keyframes floating{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+
+.profile-photo{
+
+    animation:floating 5s ease-in-out infinite;
+
+}
+
+/* ===========================================================
+   CONTAINER CENTRAL
+   =========================================================== */
+
+main{
+
+    width:min(1200px,95%);
+
+    margin:auto;
+
+}
+
+/* ===========================================================
+   FIM DO ARQUIVO
+   =========================================================== */
